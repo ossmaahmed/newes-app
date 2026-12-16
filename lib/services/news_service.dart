@@ -2,13 +2,13 @@ import 'package:dio/dio.dart';
 import 'package:news_app/models/news_model.dart';
 
 class NewsService{
-  // 0f8a16d0c8d342a59ed04f4fc8946654
-  // 0b4371afd44b42c0ac322c9260d3b6ad
-  // b8a98824b64b46dcaa7bdb0da81e3291
+  // Get a free key at https://newsapi.org and pass it at build time:
+  //   flutter run --dart-define=NEWS_API_KEY=<your_key>
+  static const String _apiKey = String.fromEnvironment('NEWS_API_KEY');
   Dio dio = Dio();
 
   Future<List<NewsModel>> getHttp({required String category }) async {
-    Response response = await dio.get('https://newsapi.org/v2/top-headlines?country=us&apiKey=b8a98824b64b46dcaa7bdb0da81e3291&category=$category');
+    Response response = await dio.get('https://newsapi.org/v2/top-headlines?country=us&apiKey=$_apiKey&category=$category');
     Map<String , dynamic> jsonData = response.data;
     List<dynamic> articles = jsonData['articles'];
     List<NewsModel> newsList = [];
@@ -21,7 +21,7 @@ class NewsService{
   }
 
   Future<List<NewsModel>> getHttpSearch({required String search}) async {
-    Response response = await dio.get('https://newsapi.org/v2/everything?q=$search&apiKey=b8a98824b64b46dcaa7bdb0da81e3291');
+    Response response = await dio.get('https://newsapi.org/v2/everything?q=$search&apiKey=$_apiKey');
     Map<String , dynamic> jsonData = response.data;
     List<dynamic> articles = jsonData['articles'];
     List<NewsModel> newsList = [];

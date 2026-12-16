@@ -14,3 +14,11 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+## Configuration
+
+The app reads its newsapi.org key at build time, so no key is stored in the repo:
+
+```bash
+flutter run --dart-define=NEWS_API_KEY=your_key_here
+```
